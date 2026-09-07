@@ -63,9 +63,16 @@ namespace StorageSort.Patches.DropAndSort
 
                 screen.DragControllerDropOutsideCallback(item);
                 screen.DragControllerInteractionCallback(InventoryInteractionType.DropOutside);
-                screen.DragControllerRefreshCallback();
-
             }
+
+            //Update the storage to examined since the user has already seen what was dropped.
+            //  Otherwise there are "unexamined" floor piles all over the place.
+            var dungeonGameMode = DungeonGameMode.Instance;
+
+            ItemOnFloor floorStorage = dungeonGameMode.ItemsOnFloor.Get(dungeonGameMode.Creatures.Player.CreatureData.Position);
+            floorStorage?.Storage.WasExamined = true;
+
+            screen.DragControllerRefreshCallback();
         }
 
         private void SortItems(ItemStorage storage)

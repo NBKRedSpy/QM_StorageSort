@@ -17,6 +17,8 @@ namespace StorageSort
 
         private static McmConfiguration McmConfiguration { get; set; }
 
+        public static State State { get; private set; }
+
         public Plugin(HookEvents hookEvents, bool isBeta) : base(hookEvents, isBeta)
         {
 
@@ -26,6 +28,8 @@ namespace StorageSort
 
             McmConfiguration = new McmConfiguration(Config);
             McmConfiguration.TryConfigure();
+
+            State = Bootstrap._state;
 
             new Harmony("NBKRedSpy_" + ConfigDirectories.ModAssemblyName).PatchAll();
         }

@@ -1,4 +1,7 @@
 # Change Log
+## 3.6.1 
+* 1.1 Support
+
 ## 3.6.0
 * Changed "drop all" to mark the floor items "examined" since the user already knows what was dropped.
 
